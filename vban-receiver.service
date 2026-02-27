@@ -1,0 +1,14 @@
+[Unit]
+Description=VBAN Audio Receiver with Reorder Buffer
+After=pipewire-pulse.service
+Requires=pipewire-pulse.service
+
+[Service]
+# Adjust the path, format, rate, and channels to match your VBAN sender.
+# --latency-msec controls the PulseAudio playout buffer (not the reorder buffer).
+ExecStart=/bin/bash -c "%h/.local/bin/vban-receiver.py | pacat --playback --format=s16le --rate=48000 --channels=2 --latency-msec=100 --process-time-msec=25 --client-name=VBAN-Receiver --stream-name=VBAN-In"
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
